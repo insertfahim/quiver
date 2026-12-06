@@ -31,3 +31,11 @@ class PointNotFoundError(QuiverError, KeyError):
 
 class StorageError(QuiverError):
     """On-disk state is unreadable (for reasons other than a torn WAL tail)."""
+
+
+class InvalidRequestError(QuiverError, ValueError):
+    """A request parameter (k, ef, weights, ...) is out of range."""
+
+
+class InvalidPointError(InvalidRequestError):
+    """A point has an invalid id, payload or text."""
