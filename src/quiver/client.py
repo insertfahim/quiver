@@ -56,10 +56,13 @@ class QuiverClient:
         timeout: float = 30.0,
         http: httpx.Client | None = None,
     ) -> None:
+        self._owns_http = http is None
         self._http = http or httpx.Client(base_url=base_url, timeout=timeout)
 
     def close(self) -> None:
-        self._http.close()
+        """Close the underlying connection pool, unless it was passed in by the caller."""
+        if self._owns_http:
+            self._http.close()
 
     def __enter__(self) -> Self:
         return self
