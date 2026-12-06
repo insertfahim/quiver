@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+.coverage
+htmlcov/
+
+# Data & runtime state
+data/
+datasets/
+*.wal
+*.snap
+benchmarks/results/raw/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
