@@ -15,6 +15,11 @@ class VectorStore(Protocol):
 
     def __len__(self) -> int: ...
 
+    def prepare(self, vectors: FloatArray) -> None:
+        """Called with each batch before its rows are appended one at a time
+        (lets stores pre-allocate or, for quantised stores, calibrate)."""
+        ...
+
     def append(self, vectors: FloatArray) -> int:
         """Append rows; return the id of the first appended row."""
         ...
@@ -41,6 +46,9 @@ class Float32Store:
 
     def __len__(self) -> int:
         return self._size
+
+    def prepare(self, vectors: FloatArray) -> None:
+        self._reserve(self._size + vectors.shape[0])
 
     def append(self, vectors: FloatArray) -> int:
         start = self._size

@@ -116,10 +116,11 @@ class HNSWIndex:
     def add_batch(self, vectors: npt.ArrayLike) -> list[int]:
         """Insert vectors one by one (HNSW insertion is inherently sequential)."""
         matrix = as_matrix(vectors, self.dim, self.metric)
+        self.store.prepare(matrix)
         return [self._insert(row) for row in matrix]
 
     def add(self, vector: npt.ArrayLike) -> int:
-        return self._insert(as_vector(vector, self.dim, self.metric))
+        return self.add_batch(vector)[0]
 
     def _insert(self, vector: FloatArray) -> int:
         node = self.store.append(vector.reshape(1, -1))
