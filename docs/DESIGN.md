@@ -124,10 +124,18 @@ boolean mask. Four strategies are available (`FilterStrategy`):
 | `post` (post-filter) | Unfiltered ANN with `4k` results, then drop non-matching | Most points match | Returns fewer than k (often zero) results for selective filters |
 | `auto` (default) | `exact` if ≤ 5,000 points match, else `in_graph` | Most workloads | The threshold is a constant, not a cost model |
 
-The benchmark measures all three explicit strategies at 1%, 10% and 50% selectivity. Post-filtering
-fails on selective filters (see RESULTS.md). That result is why the default is `auto`. In this
-Python implementation the NumPy brute-force scan is also competitive with graph traversal up
-to thousands of points, which is why the `auto` threshold is fairly high.
+The benchmark measures all three explicit strategies at 1%, 10% and 50% selectivity on
+synthetic-20k (`docs/benchmarks/RESULTS.md`):
+
+- `post` recall@10 is 0.04 at 1% selectivity and 0.39 at 10%, which shows the under-fill
+  problem. That result is why the default is `auto`.
+- `in_graph` stays exact-quality (≥ 0.999) but runs at 20 QPS at 1% selectivity and 89 QPS
+  at 50%. A rare filter forces a near-full traversal.
+- `exact` is perfect, and its QPS (about 90-100) is almost flat across selectivities, because
+  the cost is dominated by building the filter mask: an O(N) Python predicate evaluation over
+  20k payloads, about 10 ms. The distance scan over the matches is cheap. `post` skips the
+  mask and runs at about 1.9k QPS. **Payload indexes are therefore the highest-leverage
+  improvement for filtered search** (see Roadmap).
 
 ## Hybrid search
 
