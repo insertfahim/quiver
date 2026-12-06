@@ -59,4 +59,4 @@ ignore_missing_imports = true
 testpaths = ["tests"]
 addopts = "-ra"
 markers = ["slow: longer-running recall tests"]
-filterwarnings = ["ignore:Using `httpx` with `starlette.testclient`:DeprecationWarning"]
+filterwarnings = ["ignore:Using `httpx` with `starlette.testclient`"]
