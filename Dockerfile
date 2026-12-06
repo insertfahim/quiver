@@ -6,7 +6,8 @@ COPY src ./src
 RUN pip wheel --no-cache-dir --wheel-dir /wheels ".[server]"
 
 FROM python:3.12-slim
-RUN useradd --create-home --uid 10001 quiver
+RUN useradd --create-home --uid 10001 quiver \
+    && install -d -o quiver -g quiver /home/quiver/data
 COPY --from=build /wheels /wheels
 RUN pip install --no-cache-dir /wheels/*.whl && rm -rf /wheels
 USER quiver
