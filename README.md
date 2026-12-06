@@ -73,13 +73,17 @@ from quiver import CollectionConfig, Database, Point
 
 with Database("./data") as db:
     docs = db.create_collection(CollectionConfig(name="docs", dim=384, metric="cosine"))
-    docs.upsert([
-        Point("a", np.random.rand(384), {"lang": "en", "year": 2024}, "HNSW graphs for ANN search"),
-        Point("b", np.random.rand(384), {"lang": "de", "year": 2021}, "Volltextsuche mit BM25"),
-    ])
+    docs.upsert(
+        [
+            Point(
+                "a", np.random.rand(384), {"lang": "en", "year": 2024}, "HNSW graphs for ANN search"
+            ),
+            Point("b", np.random.rand(384), {"lang": "de", "year": 2021}, "Volltextsuche mit BM25"),
+        ]
+    )
     q = np.random.rand(384)
     docs.search(q, k=5, filter={"lang": "en", "year": {"$gte": 2022}})
-    docs.hybrid_search(q, "hnsw search", k=5)          # vector + BM25, fused with RRF
+    docs.hybrid_search(q, "hnsw search", k=5)  # vector + BM25, fused with RRF
 ```
 
 ### REST API
