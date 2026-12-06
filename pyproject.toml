@@ -43,7 +43,8 @@ src = ["src", "tests", "benchmarks"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "N", "PL"]
-ignore = ["PLR0913", "PLR2004"]
+# PLC0415: optional extras (uvicorn, httpx) are imported lazily on purpose.
+ignore = ["PLR0913", "PLR2004", "PLC0415"]
 
 [tool.mypy]
 python_version = "3.12"
