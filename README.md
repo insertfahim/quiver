@@ -7,6 +7,8 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Checked with mypy](https://img.shields.io/badge/mypy-strict-informational.svg)](pyproject.toml)
 
+**▶ Live API:** [quiver-3i48.onrender.com/docs](https://quiver-3i48.onrender.com/docs) (interactive OpenAPI docs; free tier, so the first request after idle can take ~50s, and data resets when the instance restarts)
+
 quiver implements the core parts of a modern vector database itself, rather than wrapping
 FAISS or hnswlib. It measures every approximate component against an exact one, and tests
 durability by actually killing the process mid-write.
